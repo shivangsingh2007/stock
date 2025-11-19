@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow - Smart Investment Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Forms */
+        .form-group {
+            margin: 1.5rem 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .glass-card .form-group label {
+            color: white;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .glass-card .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .glass-card .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Portfolio Dashboard */
+        .portfolio-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .portfolio-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .portfolio-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-card p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Investment Cards */
+        .investment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .investment-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .investment-info h4 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .investment-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .investment-value {
+            text-align: right;
+        }
+
+        .investment-value .amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .investment-value .change {
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .positive {
+            color: #22c55e;
+        }
+
+        .negative {
+            color: #ef4444;
+        }
+
+        /* Calculator */
+        .calculator-result {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .calculator-result h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed #ccc;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                padding: 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .portfolio-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-gem"></i> Glow
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link active" onclick="showScreen('home')">Home</a>
+                <a href="#" class="nav-link" onclick="showScreen('login')">Login</a>
+                <a href="#" class="nav-link" onclick="showScreen('signup')">Sign Up</a>
+                <a href="#" class="nav-link" onclick="showScreen('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showScreen('investments')">Investments</a>
+                <a href="#" class="nav-link" onclick="showScreen('calculator')">Calculator</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Screen -->
+        <div id="home" class="screen active">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin: 4rem 0;">
+                    <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">
+                        <i class="fas fa-gem bounce"></i> Welcome to Glow
+                    </h1>
+                    <p style="font-size: 1.5rem; margin-bottom: 2rem; opacity: 0.9;">
+                        Your Smart Investment Companion
+                    </p>
+                    <p style="font-size: 1.1rem; margin-bottom: 3rem; opacity: 0.8;">
+                        Invest in mutual funds, stocks, and SIPs with confidence. Start your wealth creation journey today.
+                    </p>
+                    <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary pulse" onclick="showScreen('signup')">
+                            <i class="fas fa-rocket"></i> Get Started
+                        </button>
+                        <button class="btn btn-secondary" onclick="showScreen('login')">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                            <h3>Smart Investing</h3>
+                            <p>AI-powered recommendations based on your risk profile and financial goals.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-shield-alt" style="font-size: 3rem; color: #22c55e; margin-bottom: 1rem;"></i>
+                            <h3>Secure Platform</h3>
+                            <p>Bank-grade security with encrypted transactions and secure KYC verification.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-mobile-alt" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;"></i>
+                            <h3>Easy to Use</h3>
+                            <p>Intuitive interface designed for both beginners and experienced investors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="max-width: 500px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+                        <p>Sign in to your Glow account</p>
+                    </div>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email or Phone</label>
+                            <input type="text" id="loginEmail" class="form-control" placeholder="Enter your email or phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-sign-in-alt"></i> Sign In
+                            </button>
+                        </div>
+                        <div style="text-align: center;">
+                            <p>Don't have an account? <a href="#" onclick="showScreen('signup')" style="color: white;">Sign up here</a></p>
+                            <p><a href="#" style="color: white;" onclick="sendOTP()">Login with OTP</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Screen -->
+        <div id="signup" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="max-width: 600px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2><i class="fas fa-user-plus"></i> Join Glow</h2>
+                        <p>Create your investment account</p>
+                    </div>
+                    <form id="signupForm">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" class="form-control" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" class="form-control" placeholder="Last name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+91 9876543210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Create strong password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="panNumber">PAN Number</label>
+                            <input type="text" id="panNumber" class="form-control" placeholder="ABCDE1234F" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}" required>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-rocket"></i> Create Account
+                            </button>
+                        </div>
+                        <div style="text-align: center;">
+                            <p>Already have an account? <a href="#" onclick="showScreen('login')" style="color: white;">Sign in here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- KYC Screen -->
+        <div id="kyc" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="max-width: 700px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2><i class="fas fa-id-card"></i> Complete KYC</h2>
+                        <p>Verify your identity to start investing</p>
+                    </div>
+                    <form id="kycForm">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="date" id="dateOfBirth" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="aadhaarNumber">Aadhaar Number</label>
+                                <input type="text" id="aadhaarNumber" class="form-control" placeholder="1234 5678 9012" pattern="[0-9]{4}[\s][0-9]{4}[\s][0-9]{4}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" class="form-control" rows="3" placeholder="Your complete address" required></textarea>
+                        </div>
+
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Upload Aadhaar Card</label>
+                                <div class="file-upload" onclick="document.getElementById('aadhaarFile').click()">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                                    <p>Click to upload Aadhaar card</p>
+                                    <input type="file" id="aadhaarFile" accept="image/*,.pdf">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Upload PAN Card</label>
+                                <div class="file-upload" onclick="document.getElementById('panFile').click()">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                                    <p>Click to upload PAN card</p>
+                                    <input type="file" id="panFile" accept="image/*,.pdf">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-check"></i> Submit KYC
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h1><i class="fas fa-tachometer-alt"></i> Portfolio Dashboard</h1>
+                    <p>Track your investments and portfolio performance</p>
+                </div>
+
+                <div class="portfolio-summary">
+                    <div class="portfolio-card">
+                        <h3>₹2,45,670</h3>
+                        <p>Total Investment</p>
+                    </div>
+                    <div class="portfolio-card">
+                        <h3>₹2,89,340</h3>
+                        <p>Current Value</p>
+                    </div>
+                    <div class="portfolio-card">
+                        <h3>+₹43,670</h3>
+                        <p>Total Gains</p>
+                    </div>
+                    <div class="portfolio-card">
+                        <h3>+17.8%</h3>
+                        <p>Overall Returns</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-chart-pie"></i> Asset Allocation</h3>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Equity Funds</span>
+                                <strong>60%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Debt Funds</span>
+                                <strong>30%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Stocks</span>
+                                <strong>10%</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-calendar-alt"></i> SIP Status</h3>
+                        <div style="margin: 1rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Active SIPs</span>
+                                <strong>5</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Monthly Amount</span>
+                                <strong>₹15,000</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin: 0.5rem 0;">
+                                <span>Next SIP Date</span>
+                                <strong>Oct 15, 2024</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investments Screen -->
+        <div id="investments" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h1><i class="fas fa-coins"></i> Your Investments</h1>
+                    <p>Manage your mutual funds, stocks, and SIPs</p>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Mutual Funds</h3>
+                    
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>HDFC Top 100 Fund</h4>
+                            <p>Large Cap Fund • SIP: ₹5,000/month</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹85,670</div>
+                            <div class="change positive">+12.5% <i class="fas fa-arrow-up"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>SBI Small Cap Fund</h4>
+                            <p>Small Cap Fund • SIP: ₹3,000/month</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹42,340</div>
+                            <div class="change positive">+18.7% <i class="fas fa-arrow-up"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>Axis Bluechip Fund</h4>
+                            <p>Large Cap Fund • Lumpsum</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹1,25,890</div>
+                            <div class="change positive">+9.8% <i class="fas fa-arrow-up"></i></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="showInvestmentForm('mutual-fund')" style="margin-top: 1rem;">
+                        <i class="fas fa-plus"></i> Add Mutual Fund
+                    </button>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-building"></i> Stocks (Demo Data)</h3>
+                    
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>Reliance Industries</h4>
+                            <p>25 shares • ₹2,456.78 per share</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹61,419</div>
+                            <div class="change negative">-2.3% <i class="fas fa-arrow-down"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>TCS</h4>
+                            <p>15 shares • ₹3,245.60 per share</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹48,684</div>
+                            <div class="change positive">+5.2% <i class="fas fa-arrow-up"></i></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="alert('Stock trading feature coming soon!')" style="margin-top: 1rem;">
+                        <i class="fas fa-chart-line"></i> View All Stocks
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Form Modal -->
+        <div id="investmentModal" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="max-width: 600px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2><i class="fas fa-plus"></i> New Investment</h2>
+                        <p>Start your investment journey</p>
+                    </div>
+                    <form id="investmentForm">
+                        <div class="form-group">
+                            <label for="fundName">Select Fund</label>
+                            <select id="fundName" class="form-control" required>
+                                <option value="">Choose a mutual fund</option>
+                                <option value="hdfc-top100">HDFC Top 100 Fund</option>
+                                <option value="sbi-smallcap">SBI Small Cap Fund</option>
+                                <option value="axis-bluechip">Axis Bluechip Fund</option>
+                                <option value="icici-prudential">ICICI Prudential Value Discovery Fund</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Investment Type</label>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <label style="display: flex; align-items: center; color: white;">
+                                    <input type="radio" name="investmentType" value="sip" style="margin-right: 0.5rem;" checked>
+                                    SIP (Monthly)
+                                </label>
+                                <label style="display: flex; align-items: center; color: white;">
+                                    <input type="radio" name="investmentType" value="lumpsum" style="margin-right: 0.5rem;">
+                                    Lumpsum
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Investment Amount (₹)</label>
+                            <input type="number" id="amount" class="form-control" placeholder="Enter amount" min="500" required>
+                        </div>
+
+                        <div id="sipDuration" class="form-group">
+                            <label for="duration">SIP Duration (Years)</label>
+                            <select id="duration" class="form-control">
+                                <option value="1">1 Year</option>
+                                <option value="3" selected>3 Years</option>
+                                <option value="5">5 Years</option>
+                                <option value="10">10 Years</option>
+                                <option value="15">15 Years</option>
+                                <option value="20">20 Years</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-rocket"></i> Start Investment
+                            </button>
+                        </div>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <button type="button" class="btn btn-secondary" onclick="showScreen('investments')">
+                                <i class="fas fa-arrow-left"></i> Back to Investments
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Screen -->
+        <div id="calculator" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h1><i class="fas fa-calculator"></i> Investment Calculator</h1>
+                    <p>Calculate your potential returns</p>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> SIP Calculator</h3>
+                        <form id="sipCalculator">
+                            <div class="form-group">
+                                <label for="sipAmount">Monthly SIP Amount (₹)</label>
+                                <input type="number" id="sipAmount" class="form-control" value="5000" min="500">
+                            </div>
+                            <div class="form-group">
+                                <label for="sipRate">Expected Annual Return (%)</label>
+                                <input type="number" id="sipRate" class="form-control" value="12" min="1" max="30" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="sipYears">Investment Period (Years)</label>
+                                <input type="number" id="sipYears" class="form-control" value="10" min="1" max="50">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-calculator"></i> Calculate SIP
+                            </button>
+                        </form>
+                        
+                        <div id="sipResult" class="calculator-result" style="display: none;">
+                            <h3 id="sipMaturityAmount">₹0</h3>
+                            <p>Maturity Amount</p>
+                            <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                                <div>
+                                    <strong id="sipInvested">₹0</strong>
+                                    <p>Total Invested</p>
+                                </div>
+                                <div>
+                                    <strong id="sipGains">₹0</strong>
+                                    <p>Total Gains</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fas fa-coins"></i> Lumpsum Calculator</h3>
+                        <form id="lumpsumCalculator">
+                            <div class="form-group">
+                                <label for="lumpsumAmount">Investment Amount (₹)</label>
+                                <input type="number" id="lumpsumAmount" class="form-control" value="100000" min="1000">
+                            </div>
+                            <div class="form-group">
+                                <label for="lumpsumRate">Expected Annual Return (%)</label>
+                                <input type="number" id="lumpsumRate" class="form-control" value="12" min="1" max="30" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="lumpsumYears">Investment Period (Years)</label>
+                                <input type="number" id="lumpsumYears" class="form-control" value="10" min="1" max="50">
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-calculator"></i> Calculate Lumpsum
+                            </button>
+                        </form>
+                        
+                        <div id="lumpsumResult" class="calculator-result" style="display: none;">
+                            <h3 id="lumpsumMaturityAmount">₹0</h3>
+                            <p>Maturity Amount</p>
+                            <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                                <div>
+                                    <strong id="lumpsumInvested">₹0</strong>
+                                    <p>Total Invested</p>
+                                </div>
+                                <div>
+                                    <strong id="lumpsumGains">₹0</strong>
+                                    <p>Total Gains</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-graduation-cap"></i> Investment Tips</h3>
+                    <div class="grid grid-3">
+                        <div style="text-align: center; padding: 1rem;">
+                            <i class="fas fa-clock" style="font-size: 2rem; color: #667eea; margin-bottom: 1rem;"></i>
+                            <h4>Start Early</h4>
+                            <p>The power of compounding works best when you start investing early.</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <i class="fas fa-balance-scale" style="font-size: 2rem; color: #22c55e; margin-bottom: 1rem;"></i>
+                            <h4>Diversify</h4>
+                            <p>Spread your investments across different asset classes to reduce risk.</p>
+                        </div>
+                        <div style="text-align: center; padding: 1rem;">
+                            <i class="fas fa-calendar-check" style="font-size: 2rem; color: #f59e0b; margin-bottom: 1rem;"></i>
+                            <h4>Stay Consistent</h4>
+                            <p>Regular investments through SIP help you benefit from rupee cost averaging.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Profile Screen -->
+        <div id="riskProfile" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="max-width: 700px; margin: 2rem auto;">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <h2><i class="fas fa-chart-bar"></i> Risk Profile Assessment</h2>
+                        <p>Help us understand your investment preferences</p>
+                    </div>
+                    <form id="riskProfileForm">
+                        <div class="form-group">
+                            <label>1. What is your age group?</label>
+                            <div style="margin-top: 0.5rem;">
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="age" value="under30" style="margin-right: 0.5rem;">
+                                    Under 30 years
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="age" value="30-45" style="margin-right: 0.5rem;">
+                                    30-45 years
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="age" value="above45" style="margin-right: 0.5rem;">
+                                    Above 45 years
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>2. What is your investment experience?</label>
+                            <div style="margin-top: 0.5rem;">
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="experience" value="beginner" style="margin-right: 0.5rem;">
+                                    Beginner (Less than 2 years)
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="experience" value="intermediate" style="margin-right: 0.5rem;">
+                                    Intermediate (2-5 years)
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="experience" value="expert" style="margin-right: 0.5rem;">
+                                    Expert (More than 5 years)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>3. How would you react to a 20% drop in your portfolio?</label>
+                            <div style="margin-top: 0.5rem;">
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="reaction" value="panic" style="margin-right: 0.5rem;">
+                                    Sell immediately to avoid further losses
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="reaction" value="hold" style="margin-right: 0.5rem;">
+                                    Hold and wait for recovery
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="reaction" value="buy" style="margin-right: 0.5rem;">
+                                    Buy more at lower prices
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>4. What is your investment time horizon?</label>
+                            <div style="margin-top: 0.5rem;">
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="timeHorizon" value="short" style="margin-right: 0.5rem;">
+                                    Less than 3 years
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="timeHorizon" value="medium" style="margin-right: 0.5rem;">
+                                    3-7 years
+                                </label>
+                                <label style="display: block; margin: 0.5rem 0; color: white;">
+                                    <input type="radio" name="timeHorizon" value="long" style="margin-right: 0.5rem;">
+                                    More than 7 years
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-check"></i> Submit Assessment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Hub Screen -->
+        <div id="education" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h1><i class="fas fa-graduation-cap"></i> Educational Hub</h1>
+                    <p>Learn about investing and build your financial knowledge</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-book" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                            <h3>Investment Basics</h3>
+                            <p>Learn the fundamentals of investing, from stocks to mutual funds.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('basics')">
+                                <i class="fas fa-play"></i> Start Learning
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-chart-pie" style="font-size: 3rem; color: #22c55e; margin-bottom: 1rem;"></i>
+                            <h3>Mutual Funds Guide</h3>
+                            <p>Understanding different types of mutual funds and how to choose them.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('mutual-funds')">
+                                <i class="fas fa-play"></i> Learn More
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-bullseye" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;"></i>
+                            <h3>Goal Planning</h3>
+                            <p>Set and achieve your financial goals with smart investment strategies.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('goals')">
+                                <i class="fas fa-play"></i> Plan Goals
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-shield-alt" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem;"></i>
+                            <h3>Risk Management</h3>
+                            <p>Learn how to manage investment risks and protect your portfolio.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('risk')">
+                                <i class="fas fa-play"></i> Understand Risk
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-percentage" style="font-size: 3rem; color: #8b5cf6; margin-bottom: 1rem;"></i>
+                            <h3>Tax Planning</h3>
+                            <p>Optimize your taxes through smart investment choices and ELSS funds.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('tax')">
+                                <i class="fas fa-play"></i> Save Taxes
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div style="text-align: center;">
+                            <i class="fas fa-coins" style="font-size: 3rem; color: #f97316; margin-bottom: 1rem;"></i>
+                            <h3>SIP Strategy</h3>
+                            <p>Master the art of systematic investment planning for wealth creation.</p>
+                            <button class="btn btn-primary" onclick="showEducationalContent('sip')">
+                                <i class="fas fa-play"></i> Learn SIP
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Watchlist Screen -->
+        <div id="watchlist" class="screen">
+            <div class="container">
+                <div class="card glass-card" style="text-align: center; margin-bottom: 2rem;">
+                    <h1><i class="fas fa-eye"></i> Watchlist</h1>
+                    <p>Track your favorite funds and stocks</p>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3><i class="fas fa-star"></i> Your Watchlist</h3>
+                        <button class="btn btn-primary" onclick="addToWatchlist()">
+                            <i class="fas fa-plus"></i> Add Fund
+                        </button>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>ICICI Prudential Technology Fund</h4>
+                            <p>Sectoral Fund • NAV: ₹156.78 • Risk: High</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹156.78</div>
+                            <div class="change positive">+2.4% <i class="fas fa-arrow-up"></i></div>
+                            <button class="btn btn-secondary" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.8rem;">
+                                <i class="fas fa-shopping-cart"></i> Invest
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>Franklin India Prima Fund</h4>
+                            <p>Multi-Cap Fund • NAV: ₹89.45 • Risk: Medium</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹89.45</div>
+                            <div class="change negative">-1.2% <i class="fas fa-arrow-down"></i></div>
+                            <button class="btn btn-secondary" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.8rem;">
+                                <i class="fas fa-shopping-cart"></i> Invest
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="investment-item">
+                        <div class="investment-info">
+                            <h4>Mirae Asset Large Cap Fund</h4>
+                            <p>Large Cap Fund • NAV: ₹78.92 • Risk: Low</p>
+                        </div>
+                        <div class="investment-value">
+                            <div class="amount">₹78.92</div>
+                            <div class="change positive">+0.8% <i class="fas fa-arrow-up"></i></div>
+                            <button class="btn btn-secondary" style="margin-top: 0.5rem; padding: 0.5rem 1rem; font-size: 0.8rem;">
+                                <i class="fas fa-shopping-cart"></i> Invest
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-filter"></i> Advanced Filters</h3>
+                    <div class="grid grid-3">
+                        <div class="form-group">
+                            <label>Fund Category</label>
+                            <select class="form-control">
+                                <option>All Categories</option>
+                                <option>Large Cap</option>
+                                <option>Mid Cap</option>
+                                <option>Small Cap</option>
+                                <option>Multi Cap</option>
+                                <option>Sectoral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Risk Level</label>
+                            <select class="form-control">
+                                <option>All Risk Levels</option>
+                                <option>Low</option>
+                                <option>Medium</option>
+                                <option>High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Returns (1Y)</label>
+                            <select class="form-control">
+                                <option>All Returns</option>
+                                <option>Above 15%</option>
+                                <option>10% - 15%</option>
+                                <option>5% - 10%</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i> Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Application state
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        // Screen navigation
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login
+            if (email && password) {
+                isLoggedIn = true;
+                currentUser = { email: email };
+                alert('Login successful! Welcome to Glow.');
+                showScreen('dashboard');
+            }
+        });
+
+        // Signup form handler
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const panNumber = document.getElementById('panNumber').value;
+            
+            if (firstName && lastName && email && phone && password && panNumber) {
+                currentUser = {
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    panNumber
+                };
+                alert('Account created successfully! Please complete your KYC.');
+                showScreen('kyc');
+            }
+        });
+
+        // KYC form handler
+        document.getElementById('kycForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const aadhaarNumber = document.getElementById('aadhaarNumber').value;
+            const address = document.getElementById('address').value;
+            
+            if (dateOfBirth && aadhaarNumber && address) {
+                isLoggedIn = true;
+                alert('KYC submitted successfully! Your account is now active.');
+                showScreen('dashboard');
+            }
+        });
+
+        // Investment form handler
+        document.getElementById('investmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fundName = document.getElementById('fundName').value;
+            const amount = document.getElementById('amount').value;
+            const investmentType = document.querySelector('input[name="investmentType"]:checked').value;
+            const duration = document.getElementById('duration').value;
+            
+            if (fundName && amount) {
+                const investmentDetails = {
+                    fund: fundName,
+                    amount: amount,
+                    type: investmentType,
+                    duration: investmentType === 'sip' ? duration : null
+                };
+                
+                alert(`Investment of ₹${amount} in ${fundName} (${investmentType}) has been initiated successfully!`);
+                showScreen('dashboard');
+            }
+        });
+
+        // SIP Calculator
+        document.getElementById('sipCalculator').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const monthlyAmount = parseFloat(document.getElementById('sipAmount').value);
+            const annualRate = parseFloat(document.getElementById('sipRate').value) / 100;
+            const years = parseFloat(document.getElementById('sipYears').value);
+            
+            const monthlyRate = annualRate / 12;
+            const totalMonths = years * 12;
+            
+            // SIP Formula: M = P × [{(1 + i)^n - 1} / i] × (1 + i)
+            const maturityAmount = monthlyAmount * (((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate));
+            const totalInvested = monthlyAmount * totalMonths;
+            const totalGains = maturityAmount - totalInvested;
+            
+            document.getElementById('sipMaturityAmount').textContent = formatCurrency(maturityAmount);
+            document.getElementById('sipInvested').textContent = formatCurrency(totalInvested);
+            document.getElementById('sipGains').textContent = formatCurrency(totalGains);
+            document.getElementById('sipResult').style.display = 'block';
+        });
+
+        // Lumpsum Calculator
+        document.getElementById('lumpsumCalculator').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const principal = parseFloat(document.getElementById('lumpsumAmount').value);
+            const annualRate = parseFloat(document.getElementById('lumpsumRate').value) / 100;
+            const years = parseFloat(document.getElementById('lumpsumYears').value);
+            
+            // Compound Interest Formula: A = P(1 + r)^t
+            const maturityAmount = principal * Math.pow(1 + annualRate, years);
+            const totalGains = maturityAmount - principal;
+            
+            document.getElementById('lumpsumMaturityAmount').textContent = formatCurrency(maturityAmount);
+            document.getElementById('lumpsumInvested').textContent = formatCurrency(principal);
+            document.getElementById('lumpsumGains').textContent = formatCurrency(totalGains);
+            document.getElementById('lumpsumResult').style.display = 'block';
+        });
+
+        // Risk Profile Assessment
+        document.getElementById('riskProfileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            let riskScore = 0;
+            
+            // Calculate risk score based on answers
+            const age = formData.get('age');
+            const experience = formData.get('experience');
+            const reaction = formData.get('reaction');
+            const timeHorizon = formData.get('timeHorizon');
+            
+            // Age scoring
+            if (age === 'under30') riskScore += 3;
+            else if (age === '30-45') riskScore += 2;
+            else riskScore += 1;
+            
+            // Experience scoring
+            if (experience === 'expert') riskScore += 3;
+            else if (experience === 'intermediate') riskScore += 2;
+            else riskScore += 1;
+            
+            // Reaction scoring
+            if (reaction === 'buy') riskScore += 3;
+            else if (reaction === 'hold') riskScore += 2;
+            else riskScore += 1;
+            
+            // Time horizon scoring
+            if (timeHorizon === 'long') riskScore += 3;
+            else if (timeHorizon === 'medium') riskScore += 2;
+            else riskScore += 1;
+            
+            let riskProfile = '';
+            if (riskScore >= 10) riskProfile = 'Aggressive';
+            else if (riskScore >= 7) riskProfile = 'Moderate';
+            else riskProfile = 'Conservative';
+            
+            alert(`Your Risk Profile: ${riskProfile}\n\nBased on your assessment, we'll recommend suitable investment options for you.`);
+            showScreen('dashboard');
+        });
+
+        // Utility functions
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN', {
+                maximumFractionDigits: 0
+            });
+        }
+
+        function showInvestmentForm(type) {
+            showScreen('investmentModal');
+        }
+
+        function sendOTP() {
+            const email = document.getElementById('loginEmail').value;
+            if (email) {
+                alert(`OTP sent to ${email}. Please check your email/SMS.`);
+            } else {
+                alert('Please enter your email or phone number first.');
+            }
+        }
+
+        function addToWatchlist() {
+            alert('Search and add funds to your watchlist feature coming soon!');
+        }
+
+        function showEducationalContent(topic) {
+            let content = '';
+            switch(topic) {
+                case 'basics':
+                    content = 'Investment Basics: Learn about stocks, bonds, mutual funds, and how financial markets work.';
+                    break;
+                case 'mutual-funds':
+                    content = 'Mutual Funds Guide: Understand equity funds, debt funds, hybrid funds, and how to choose the right ones.';
+                    break;
+                case 'goals':
+                    content = 'Goal Planning: Set SMART financial goals and create investment strategies to achieve them.';
+                    break;
+                case 'risk':
+                    content = 'Risk Management: Learn about different types of investment risks and how to manage them.';
+                    break;
+                case 'tax':
+                    content = 'Tax Planning: Optimize your taxes through ELSS funds, PPFSS, and other tax-saving investments.';
+                    break;
+                case 'sip':
+                    content = 'SIP Strategy: Master systematic investment planning and rupee cost averaging.';
+                    break;
+            }
+            alert(content + '\n\nDetailed courses and videos coming soon!');
+        }
+
+        // Handle investment type change
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'investmentType') {
+                const sipDuration = document.getElementById('sipDuration');
+                if (e.target.value === 'sip') {
+                    sipDuration.style.display = 'block';
+                } else {
+                    sipDuration.style.display = 'none';
+                }
+            }
+        });
+
+        // File upload handlers
+        document.getElementById('aadhaarFile').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                e.target.parentElement.querySelector('p').textContent = 'Aadhaar card uploaded: ' + e.target.files[0].name;
+            }
+        });
+
+        document.getElementById('panFile').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                e.target.parentElement.querySelector('p').textContent = 'PAN card uploaded: ' + e.target.files[0].name;
+            }
+        });
+
+        // Auto-update portfolio values (simulation)
+        function updatePortfolioValues() {
+            const portfolioCards = document.querySelectorAll('.portfolio-card h3');
+            const investmentValues = document.querySelectorAll('.investment-value .amount');
+            const changes = document.querySelectorAll('.investment-value .change');
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                investmentValues.forEach((value, index) => {
+                    const currentValue = parseFloat(value.textContent.replace('₹', '').replace(',', ''));
+                    const changePercent = (Math.random() - 0.5) * 4; // Random change between -2% to +2%
+                    const newValue = currentValue * (1 + changePercent / 100);
+                    
+                    value.textContent = formatCurrency(newValue);
+                    
+                    // Update change indicators
+                    if (changes[index]) {
+                        const changeElement = changes[index];
+                        if (changePercent > 0) {
+                            changeElement.className = 'change positive';
+                            changeElement.innerHTML = `+${changePercent.toFixed(1)}% <i class="fas fa-arrow-up"></i>`;
+                        } else {
+                            changeElement.className = 'change negative';
+                            changeElement.innerHTML = `${changePercent.toFixed(1)}% <i class="fas fa-arrow-down"></i>`;
+                        }
+                    }
+                });
+            }, 5000); // Update every 5 seconds
+        }
+
+        // Initialize portfolio updates when dashboard is loaded
+        function initializeDashboard() {
+            updatePortfolioValues();
+        }
+
+        // Mobile menu toggle (for responsive design)
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('mobile-active');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#22c55e' : '#ef4444'};
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 10px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Goal Setting Feature
+        function showGoalPlanner() {
+            const goalModal = document.createElement('div');
+            goalModal.className = 'screen active';
+            goalModal.id = 'goalPlanner';
+            goalModal.innerHTML = `
+                <div class="container">
+                    <div class="card glass-card" style="max-width: 700px; margin: 2rem auto;">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <h2><i class="fas fa-bullseye"></i> Financial Goal Planner</h2>
+                            <p>Plan your financial goals and track progress</p>
+                        </div>
+                        <form id="goalPlannerForm">
+                            <div class="form-group">
+                                <label>Goal Name</label>
+                                <input type="text" class="form-control" placeholder="e.g., House Down Payment, Child Education" required>
+                            </div>
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label>Target Amount (₹)</label>
+                                    <input type="number" class="form-control" placeholder="1000000" min="10000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Time to Goal (Years)</label>
+                                    <input type="number" class="form-control" placeholder="5" min="1" max="30" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Current Savings (₹)</label>
+                                <input type="number" class="form-control" placeholder="50000" min="0">
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                    <i class="fas fa-calculator"></i> Calculate Required SIP
+                                </button>
+                            </div>
+                        </form>
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <button type="button" class="btn btn-secondary" onclick="closeGoalPlanner()">
+                                <i class="fas fa-times"></i> Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(goalModal);
+        }
+
+        function closeGoalPlanner() {
+            const goalModal = document.getElementById('goalPlanner');
+            if (goalModal) {
+                goalModal.remove();
+            }
+        }
+
+        // Advanced Analytics (Placeholder)
+        function showAdvancedAnalytics() {
+            alert('Advanced Analytics Features:\n\n• Portfolio Performance Analysis\n• Risk-Return Metrics\n• Asset Allocation Optimization\n• Tax Impact Analysis\n• Benchmark Comparison\n\nComing Soon!');
+        }
+
+        // Expense Tracker Integration
+        function showExpenseTracker() {
+            alert('Expense Tracker Features:\n\n• Monthly Expense Categories\n• Spending Patterns Analysis\n• Budget vs Actual Tracking\n• Investment Capacity Calculator\n• Savings Rate Optimization\n\nComing Soon!');
+        }
+
+        // Market News Integration
+        function showMarketNews() {
+            const newsData = [
+                {
+                    title: "Sensex rises 200 points on strong FII inflows",
+                    summary: "Market rallies as foreign institutional investors show renewed interest",
+                    time: "2 hours ago"
+                },
+                {
+                    title: "Top mutual fund picks for October 2024",
+                    summary: "Fund managers recommend these schemes for current market conditions",
+                    time: "4 hours ago"
+                },
+                {
+                    title: "RBI maintains repo rate at 6.5%",
+                    summary: "Monetary policy committee keeps key rates unchanged",
+                    time: "1 day ago"
+                }
+            ];
+            
+            let newsHtml = '<div class="card"><h3><i class="fas fa-newspaper"></i> Market News</h3>';
+            newsData.forEach(news => {
+                newsHtml += `
+                    <div style="border-bottom: 1px solid #eee; padding: 1rem 0;">
+                        <h4 style="margin-bottom: 0.5rem; color: #333;">${news.title}</h4>
+                        <p style="color: #666; margin-bottom: 0.5rem;">${news.summary}</p>
+                        <small style="color: #999;">${news.time}</small>
+                    </div>
+                `;
+            });
+            newsHtml += '</div>';
+            
+            // Add to dashboard or show in modal
+            showNotification('Market news loaded successfully!');
+        }
+
+        // AI Investment Advisor (Simulation)
+        function showAIAdvisor() {
+            const advice = [
+                "Based on your risk profile, consider increasing equity allocation to 70%",
+                "Your current SIP amount is optimal. Consider starting a new SIP for tax saving",
+                "Market volatility is high. This is a good time for lumpsum investments",
+                "Your portfolio lacks mid-cap exposure. Consider adding a mid-cap fund",
+                "You're on track to meet your retirement goal. Keep up the good work!"
+            ];
+            
+            const randomAdvice = advice[Math.floor(Math.random() * advice.length)];
+            alert(`AI Investment Advisor:\n\n${randomAdvice}\n\n*This is a demo. Real AI advisor coming soon with personalized recommendations!`);
+        }
+
+        // Document Upload Status
+        function updateDocumentStatus(docType, status) {
+            showNotification(`${docType} ${status === 'uploaded' ? 'uploaded successfully' : 'upload failed'}`, status === 'uploaded' ? 'success' : 'error');
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some initial animations
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // Add click events for educational content
+            const educationButtons = document.querySelectorAll('[onclick*="showEducationalContent"]');
+            educationButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    showNotification('Educational content is being loaded...');
+                });
+            });
+            
+            // Initialize tooltips or help text
+            const helpTexts = {
+                'sipAmount': 'Start with as low as ₹500 per month',
+                'lumpsumAmount': 'Minimum investment amount is ₹1,000',
+                'panNumber': 'Enter your 10-digit PAN number',
+                'aadhaarNumber': 'Enter 12-digit Aadhaar number with spaces'
+            };
+            
+            Object.keys(helpTexts).forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.setAttribute('title', helpTexts[id]);
+                }
+            });
+        });
+
+        // PWA Features (Service Worker Registration)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                // Service worker would be registered here for offline functionality
+                console.log('PWA features ready for implementation');
+            });
+        }
+
+        // Add more interactive features to the existing screens
+        function enhanceInteractivity() {
+            // Add hover effects to investment items
+            const investmentItems = document.querySelectorAll('.investment-item');
+            investmentItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add click effects to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        }
+
+        // Call enhancement function
+        enhanceInteractivity();
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey) {
+                switch(e.key) {
+                    case '1':
+                        e.preventDefault();
+                        showScreen('home');
+                        break;
+                    case '2':
+                        e.preventDefault();
+                        showScreen('dashboard');
+                        break;
+                    case '3':
+                        e.preventDefault();
+                        showScreen('investments');
+                        break;
+                    case '4':
+                        e.preventDefault();
+                        showScreen('calculator');
+                        break;
+                }
+            }
+        });
+
+        // Add CSS for notifications
+        const notificationCSS = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            .mobile-active {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                padding: 1rem;
+            }
+            
+            @media (max-width: 768px) {
+                .nav-links {
+                    display: none;
+                }
+                
+                .mobile-menu-btn {
+                    display: block !important;
+                    background: none;
+                    border: none;
+                    color: white;
+                    font-size: 1.5rem;
+                    cursor: pointer;
+                }
+            }
+        `;
+        
+        const style = document.createElement('style');
+        style.textContent = notificationCSS;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
